@@ -2,7 +2,7 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
 #include "uincampus/calculs.hpp"
-
+#include <span>
 #include <cstddef>
 #include <format>
 #include <iostream>
@@ -10,14 +10,38 @@
 #include <string>
 #include <string_view>
 #include <vector>
-
-int main(int argc, char* argv[])
+int traiterOptions(std::span<char*> arguments)
 {
-    if (argc > 1 && std::string_view{argv[1]} == "--version") {
-        std::println("UIN-Campus version {}", uin::version());
-        return 0;
+    for (char* argument : arguments) {
+        const std::string_view option{argument};
+
+        if (option == "--aide") {
+            std::println("Utilisation : uin-campus-releve [options]");
+            std::println("  --aide       Affiche cette aide");
+            std::println("  --version    Affiche la version");
+            return 0;
+        }
+
+        if (option == "--version") {
+            std::println("UIN-Campus version {}", uin::version());
+            return 0;
+        }
+
+        std::println(stderr, "Option inconnue : {}", option);
+        return 1;
     }
 
+    return -1;
+}
+int main(int argc, char* argv[])
+{
+    const int resultat = traiterOptions(
+        std::span{argv, static_cast<std::size_t>(argc)}.subspan(1)
+    );
+
+    if (resultat != -1) {
+        return resultat;
+    }
     std::println("UIN-Campus - Releve de notes academique");
 
     std::cout << "\nNom de l'etudiant : ";
@@ -57,8 +81,7 @@ int main(int argc, char* argv[])
     const auto statistiques = uin::calculerStatistiques(notes);
     const double moyenneSimple = uin::moyenne(notes);
     const double moyennePonderee = uin::moyenne(notes, coefficients);
-    const std::size_t validees = uin::compterValidees(notes);
-
+   const int validees = uin::compterValidees(notes);
     const double pourcentage =
         100.0 * static_cast<double>(validees)
         / static_cast<double>(notes.size());

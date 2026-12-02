@@ -2,22 +2,17 @@
 
 namespace uin {
 
-Mention mentionPour(double note)
+Mention mentionPour(double moyenne)
 {
-    if (note < seuilValidation) {
-        return Mention::Ajourne;
-    }
-    if (note < 12.0) {
-        return Mention::Passable;
-    }
-    if (note < 14.0) {
-        return Mention::AssezBien;
-    }
-    if (note < 16.0) {
-        return Mention::Bien;
+    int rang{0};
+
+    for (double seuil : seuilsMentions) {
+        if (moyenne >= seuil) {
+            ++rang;
+        }
     }
 
-    return Mention::TresBien;
+    return static_cast<Mention>(rang);
 }
 
 std::string_view libelle(Mention mention)

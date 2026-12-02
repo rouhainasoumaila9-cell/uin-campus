@@ -1,34 +1,36 @@
 #pragma once
 
-#include <cstddef>
-#include <vector>
+#include "uincampus/regles.hpp"
+#include <span>
 
 namespace uin {
 
 struct Statistiques {
-    double minimum;
-    double maximum;
-    double moyenne;
-    double ecartType;
+    double minimum{};
+    double maximum{};
+    double moyenne{};
+    double ecartType{};
 };
 
-[[nodiscard]] double somme(const std::vector<double>& valeurs);
+[[nodiscard]] double somme(std::span<const double> valeurs);
 
-[[nodiscard]] double moyenne(const std::vector<double>& notes);
+[[nodiscard]] double moyenne(std::span<const double> notes);
 
 [[nodiscard]] double moyenne(
-    const std::vector<double>& notes,
-    const std::vector<double>& coefficients
+    std::span<const double> notes,
+    std::span<const double> coefficients
 );
 
 [[nodiscard]] Statistiques calculerStatistiques(
-    const std::vector<double>& notes
+    std::span<const double> notes
 );
 
-[[nodiscard]] std::size_t compterValidees(
-    const std::vector<double>& notes
+[[nodiscard]] int compterValidees(
+    std::span<const double> notes,
+    double seuil = seuilValidation
 );
 
 [[nodiscard]] double arrondir(double valeur, int decimales = 2);
 
 } // namespace uin
+

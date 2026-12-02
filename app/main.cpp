@@ -1,7 +1,8 @@
 #include "uincampus/version.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
-
+#include <cstdlib>
+#include <span>
 #include <algorithm>
 #include <array>
 #include <cmath>
