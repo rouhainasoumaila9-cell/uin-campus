@@ -49,7 +49,13 @@ target_compile_definitions(uincampus_core PRIVATE
 )
 
 target_link_libraries(uincampus_core PRIVATE uincampus_options)
-
+target_precompile_headers(uincampus_core PRIVATE
+    <format>
+    <print>
+    <string>
+    <string_view>
+    <vector>
+)
 add_executable(uin-campus app/main.cpp)
 
 target_link_libraries(uin-campus PRIVATE
