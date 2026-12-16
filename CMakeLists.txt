@@ -32,14 +32,13 @@ if(UIN_ACTIVER_SANITIZERS AND NOT MSVC)
         -fsanitize=address,undefined
     )
 endif()
-
 add_library(uincampus_core
     src/version.cpp
     src/regles.cpp
     src/saisie.cpp
     src/calculs.cpp
+    src/etudiant.cpp
 )
-
 target_include_directories(uincampus_core PUBLIC
     ${PROJECT_SOURCE_DIR}/include
 )
@@ -79,6 +78,12 @@ target_link_libraries(uin-campus-releve PRIVATE
 add_executable(uin-campus-carnet app/carnet.cpp)
 
 target_link_libraries(uin-campus-carnet PRIVATE
+    uincampus_core
+    uincampus_options
+)
+add_executable(test_etudiant app/test_etudiant.cpp)
+
+target_link_libraries(test_etudiant PRIVATE
     uincampus_core
     uincampus_options
 )
