@@ -11,3 +11,6 @@ compile_commands.json
 *~
 .DS_Store
 .cache/
+# Executables des TP
+TP5/tableau-dynamique/tableau
+TP5/tableau-dynamique/vector
