@@ -1,9 +1,11 @@
 #pragma once
-#include <initializer_list>
-#include <vector>
-#include "uincampus/regles.hpp"
 
+#include <initializer_list>
 #include <string>
+#include <vector>
+
+#include "uincampus/personne.hpp"
+#include "uincampus/regles.hpp"
 
 namespace uin {
 
@@ -62,11 +64,13 @@ struct Identite {
     std::string prenom;
     std::string email;
 };
+
 struct ResultatUE {
     UE ue;
     Note note;
 };
-class Etudiant {
+
+class Etudiant : public Personne {
 public:
     explicit Etudiant(Identite identite);
 
@@ -89,4 +93,5 @@ private:
     Identite identite_;
     std::vector<ResultatUE> resultats_;
 };
+
 } // namespace uin

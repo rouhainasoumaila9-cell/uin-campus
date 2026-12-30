@@ -43,10 +43,10 @@ UE::UE(std::string code, std::string intitule,
 }
 
 Etudiant::Etudiant(Identite identite)
-    : identite_{std::move(identite)}
+    : Personne{identite.nom, identite.prenom},
+      identite_{std::move(identite)}
 {
 }
-
 Etudiant::Etudiant(
     Identite identite,
     std::initializer_list<ResultatUE> resultats)
